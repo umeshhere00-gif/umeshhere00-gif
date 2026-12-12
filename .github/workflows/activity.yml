@@ -1,0 +1,38 @@
+name: Activity timeline
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
+  push:
+    paths: ['.github/workflows/activity.yml']
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw weekly activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import subprocess,json
+          query = 'query { user(login:"umeshhere00-gif"){ repositories(privacy:PUBLIC,ownerAffiliations:OWNER){totalCount} contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount } } } } } }'
+          user=json.loads(subprocess.check_output(['gh','api','graphql','-f','query='+query]))['data']['user']
+          cal=user['contributionsCollection']['contributionCalendar']
+          weeks=[sum(d['contributionCount'] for d in w['contributionDays']) for w in cal['weeks']]
+          svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 198"><rect width="960" height="198" rx="14" fill="#090b0e"/><g font-family="monospace" font-size="20" fill="#faf9ef">']
+          for x,v,label in [(30,cal['totalContributions'],'contributions · past year'),(460,sum(n>0 for n in weeks),'active weeks'),(700,user['repositories']['totalCount'],'public repos')]:
+              svg.append(f'<text x="{x}" y="46"><tspan fill="#e4ff2a" font-weight="bold">{v}</tspan> {label}</text>')
+          for i,n in enumerate(weeks):
+              h=3+74*n/max(1,max(weeks))
+              color='#e4ff2a' if n else '#444753'
+              svg.append(f'<rect x="{30+i*900/len(weeks)}" y="{113-h/2}" width="11" height="{h}" rx="3" fill="{color}"/>')
+          svg.append('<text x="30" y="177" font-size="15" fill="#b0b5c1">WEEKLY ACTIVITY</text><text x="880" y="177" font-size="15" fill="#b0b5c1">NOW</text></g><path d="M-6 65h12L1 73v84h-2V73Z" fill="#a49af7" transform="translate(30 0)"><animateTransform attributeName="transform" type="translate" from="30 0" to="930 0" dur="9s" repeatCount="indefinite"/></path></svg>')
+          open('activity.svg','w').write(''.join(svg))
+          PY
+          git add activity.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Refresh profile activity'
+          git push
