@@ -1,24 +1,29 @@
 <img width="100%" src="cut.svg" alt="Umesh Bandgar | Video editor and cinematographer in Navi Mumbai">
 
-I’m Umesh, a video editor and cinematographer based in Navi Mumbai. I shoot and edit tech reels, podcasts and brand films. I also build tools for the parts of editing I keep doing by hand.
+**[▶ Watch my VFX showreel on Behance](https://www.behance.net/gallery/181142345/VFX-SHOWREEL)**
 
-## In the edit
+I’m Umesh Bandgar, a senior video editor and cinematographer based in Navi Mumbai. I’ve spent five years editing tech videos, podcasts and brand films. I also build tools for the parts of editing I keep doing by hand.
 
-On a tech reel, I like to show the feature working before anyone explains it. On a podcast, I’ll sometimes leave a beat of silence in because the reaction says more than the next line.
+## From my timeline
 
-| Stage | My kit |
-| :--- | :--- |
-| Shoot | Sony α7 IV · DJI RS 2 · DJI Mic Mini |
-| Edit and sound | Premiere Pro · Final Cut Pro |
-| Motion and compositing | After Effects · Blender · Photoshop |
+**Elementec** · [Tech reel 01](https://www.instagram.com/elementec/reel/Df9lFx5swYa/) · [Tech reel 02](https://www.instagram.com/elementec/reel/DfAE1ZZs-VY/)
 
-## On my workbench
+When I cut a tech reel, I like to show the feature working before anyone explains it.
 
-**Vision** · An editing panel where I’m exploring VFX and chroma key workflows.
+**Dubai Stars Podcast** · [Watch the episode on YouTube](https://www.youtube.com/watch?v=WmirWdXvgeE)
 
-**UBOT-X** · My experiments with automation for everyday creative work.
+In a conversation, I’ll sometimes leave a beat of silence in because the reaction says more than the next line.
 
-**Showreel site** · A collection of my edits, organised by format with original video covers.
+## Behind the camera
+
+I shoot on a Sony α7 IV with a DJI RS 2 for moving shots and a DJI Mic Mini for dialogue.
+
+<img src="tools.svg" width="100%" alt="Premiere Pro, After Effects, Final Cut Pro, Blender and Photoshop">
+
+## Tools I’m building
+
+- **Vision** brings VFX and chroma key controls into a Premiere Pro panel.
+- **UBOT-X** is where I test ways to automate repetitive editing tasks.
 
 ## GitHub activity
 
