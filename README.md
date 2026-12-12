@@ -20,4 +20,8 @@ On a tech reel, I like to show the feature working before anyone explains it. On
 
 **Showreel site** · A collection of my edits, organised by format with original video covers.
 
+## GitHub activity
+
+<img src="activity.svg" width="100%" alt="Weekly GitHub contributions over the past year, active weeks and public repositories">
+
 [LinkedIn](https://www.linkedin.com/in/umesh-bandgar-8b1143245/)  ·  [Instagram](https://www.instagram.com/madebyumesh/)  ·  [GitHub projects](https://github.com/umeshhere00-gif?tab=repositories)
